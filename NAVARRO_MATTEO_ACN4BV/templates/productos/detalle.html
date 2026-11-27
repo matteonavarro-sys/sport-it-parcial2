@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ producto.nombre }} - Sport-IT{% endblock %}
+
+{% block content %}
+<h2>{{ producto.nombre }} (ID: {{ producto.id }})</h2>
+<p><strong>Categoría:</strong> {{ producto.categoria }}</p>
+<p><strong>Precio unitario:</strong> ${{ "{:,.2f}".format(producto.precio) }}</p>
+<p><strong>Stock actual:</strong> {{ producto.stock }} unidades</p>
+<p><strong>Valor acumulado en stock:</strong> ${{ "{:,.2f}".format(producto.valor_inventario) }}</p>
+
+<hr style="margin: 20px 0;">
+
+<h3>Actualizar Stock</h3>
+<form method="POST" action="{{ url_for('productos.actualizar_stock', producto_id=producto.id) }}" style="display:flex; gap:10px; align-items:center;">
+    <input type="number" name="stock" min="0" value="{{ producto.stock }}" required style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;">
+    <button type="submit" class="btn">Actualizar Stock</button>
+</form>
+
+<hr style="margin: 20px 0;">
+
+<h3>Editar Datos del Producto</h3>
+<form method="POST" action="{{ url_for('productos.editar', producto_id=producto.id) }}">
+    <div class="form-group">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" value="{{ producto.nombre }}" required>
+    </div>
+    <div class="form-group">
+        <label for="categoria">Categoría</label>
+        <input type="text" id="categoria" name="categoria" value="{{ producto.categoria }}" required>
+    </div>
+    <div class="form-group">
+        <label for="precio">Precio ($)</label>
+        <input type="number" step="0.01" min="0.01" id="precio" name="precio" value="{{ producto.precio }}" required>
+    </div>
+    <div class="form-group">
+        <label for="stock">Stock</label>
+        <input type="number" min="0" id="stock" name="stock" value="{{ producto.stock }}" required>
+    </div>
+    <button type="submit" class="btn">Guardar Cambios</button>
+</form>
+
+<hr style="margin: 20px 0;">
+
+<div style="display:flex; gap:12px; flex-wrap:wrap;">
+    <form method="POST" action="{{ url_for('productos.pagar_mercado_pago', producto_id=producto.id) }}">
+        <button type="submit" class="btn">Pagar con Mercado Pago</button>
+    </form>
+
+    <form method="POST" action="{{ url_for('productos.eliminar', producto_id=producto.id) }}" onsubmit="return confirm('¿Seguro que querés eliminar este producto?');">
+        <button type="submit" class="btn btn-danger">Eliminar Producto</button>
+    </form>
+
+    <a href="{{ url_for('productos.listar') }}" class="btn btn-secondary">Volver al listado</a>
+</div>
+{% endblock %}

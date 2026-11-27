@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Error interno - Sport-IT{% endblock %}
+{% block content %}
+<h2>500 - Error interno del servidor</h2>
+<p>Ocurrió un problema inesperado. Intentá nuevamente en unos instantes.</p>
+<a href="{{ url_for('productos.listar') }}" class="btn">Volver</a>
+{% endblock %}

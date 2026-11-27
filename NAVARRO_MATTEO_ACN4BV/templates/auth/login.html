@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Iniciar Sesión - Sport-IT{% endblock %}
+
+{% block content %}
+<h2>Iniciar Sesión en Sport-IT</h2>
+<p>Usuario demo local: <strong>admin@sportit.local</strong> / Contraseña: <strong>SportIT2026</strong></p>
+
+<form method="POST" action="{{ url_for('auth.login') }}">
+    <div class="form-group">
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" required>
+    </div>
+    <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" required>
+    </div>
+    <button type="submit" class="btn">Ingresar</button>
+    <a href="{{ url_for('auth.login_google') }}" class="btn btn-secondary">Continuar con Google</a>
+</form>
+
+<hr style="margin: 24px 0;">
+
+<h3>Crear cuenta local</h3>
+<form method="POST" action="{{ url_for('auth.registro') }}">
+    <div class="form-group">
+        <label for="reg_nombre">Nombre</label>
+        <input type="text" id="reg_nombre" name="nombre" required>
+    </div>
+    <div class="form-group">
+        <label for="reg_email">Correo electrónico</label>
+        <input type="email" id="reg_email" name="email" required>
+    </div>
+    <div class="form-group">
+        <label for="reg_password">Contraseña (mínimo 6 caracteres)</label>
+        <input type="password" id="reg_password" name="password" minlength="6" required>
+    </div>
+    <button type="submit" class="btn btn-secondary">Registrarse</button>
+</form>
+{% endblock %}

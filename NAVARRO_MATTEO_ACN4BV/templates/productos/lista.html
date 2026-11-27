@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Inventario - Sport-IT{% endblock %}
+
+{% block content %}
+<h2>Inventario de Productos - Sport-IT</h2>
+
+<div class="summary-box">
+    <div>
+        <strong>Valor total del inventario:</strong> ${{ "{:,.2f}".format(valor_total_inventario) }}
+    </div>
+    <div>
+        {% if cotizacion.disponible %}
+            <strong>Dólar Blue (API):</strong> Compra ${{ cotizacion.compra }} / Venta ${{ cotizacion.venta }}
+        {% else %}
+            <strong>Cotización API:</strong> No disponible en este momento
+        {% endif %}
+    </div>
+</div>
+
+<form method="GET" action="{{ url_for('productos.listar') }}" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+    <input type="text" name="id_buscar" placeholder="Buscar por ID (ej. 101)" value="{{ id_buscar }}" style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;">
+    <input type="text" name="categoria" placeholder="Filtrar categoría" value="{{ categoria_filtro }}" style="padding:8px; border:1px solid #cbd5e1; border-radius:6px;">
+    <button type="submit" class="btn">Buscar / Filtrar</button>
+    <a href="{{ url_for('productos.listar') }}" class="btn btn-secondary">Limpiar</a>
+    <a href="{{ url_for('productos.nuevo') }}" class="btn">+ Alta de Producto</a>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Valor Stock</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in productos %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.categoria }}</td>
+            <td>${{ "{:,.2f}".format(p.precio) }}</td>
+            <td>{{ p.stock }}</td>
+            <td>${{ "{:,.2f}".format(p.valor_inventario) }}</td>
+            <td>
+                <a href="{{ url_for('productos.detalle', producto_id=p.id) }}" class="btn">Ver / Gestionar</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="7">No hay productos registrados con ese criterio.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
